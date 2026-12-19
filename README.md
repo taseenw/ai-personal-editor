@@ -1,4 +1,4 @@
-# edit-video
+# ai-personal-editor
 
 A Claude Code skill that edits short-form talking-head videos (Reels / TikTok / Shorts) the way
 [TW Lightwork](https://www.instagram.com/tw.lightwork/) (@tw.lightwork) cuts them: **zero dead air**, restarts gone, ~1.05x speed, and a few
@@ -36,7 +36,7 @@ Raw clips in → `<name>-edited.mp4` out, next to your originals.
 
 ```sh
 brew install ffmpeg python@3.12 node
-git clone https://github.com/taseenw/edit-video ~/.claude/skills/edit-video
+git clone https://github.com/taseenw/ai-personal-editor ~/.claude/skills/edit-video
 sh ~/.claude/skills/edit-video/setup.sh      # Python env, fonts, face model -> "edit-video: READY"
 ```
 Then in Claude Code: "edit the clips in ~/Downloads/my-video". `SKILL.md` is the playbook Claude follows.
