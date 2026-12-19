@@ -1,0 +1,10 @@
+# local environment and downloads (setup.sh recreates them)
+.venv/
+__pycache__/
+*.pyc
+fonts/*.ttf
+models/*.onnx
+.DS_Store
+
+# downloaded reference reels, their metadata and frame sheets: other people's content (and big)
+styles/*/
