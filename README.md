@@ -1,5 +1,10 @@
 # ai-personal-editor
 
+> **Inspired by [reel-kit](https://github.com/omaribrahim6/reel-kit) by Omar Ibrahim**
+> ([@omaribrahim6](https://github.com/omaribrahim6) on GitHub · [@ibronkey](https://x.com/ibronkey) on X ·
+> [omaribrahim.me](https://omaribrahim.me)). This project started as an attempt to set up reel-kit, and many
+> of its core ideas come from it. Go check it out and give it a ⭐ (full credits below).
+
 A Claude Code skill that edits short-form talking-head videos (Reels / TikTok / Shorts) the way
 [TW Lightwork](https://www.instagram.com/tw.lightwork/) (@tw.lightwork) cuts them: **zero dead air**, restarts gone, ~1.05x speed, and a few
 pop-up graphics that are confirmed before anything renders. Runs fully local and free (ffmpeg, Whisper,
@@ -54,7 +59,7 @@ setup.sh          one-time install
 ## Credits
 
 This started as an attempt to set up **Omar Ibrahim**'s [reel-kit](https://github.com/omaribrahim6/reel-kit)
-([@omaribrahim6](https://github.com/omaribrahim6)) and grew into its own thing. Huge thanks to Omar: reel-kit
+([@omaribrahim6](https://github.com/omaribrahim6), [@ibronkey](https://x.com/ibronkey) on X) and grew into its own thing. Huge thanks to Omar: reel-kit
 showed what an agent-driven editing pipeline can be, and a lot of the ideas here come straight from reading it:
 - WhisperX forced alignment for tight word edges (`tools/transcribe.py`)
 - cutting on word edges with a pause threshold, and punch-in zooms (`tools/auto_keep.py`, `tools/cut.py`)
