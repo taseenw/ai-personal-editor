@@ -6,7 +6,7 @@
 > of its core ideas come from it. Go check it out and give it a ⭐ (full credits below).
 
 A Claude Code skill that edits short-form talking-head videos (Reels / TikTok / Shorts) the way
-[TW Lightwork](https://www.instagram.com/tw.lightwork/) (@tw.lightwork) cuts them: **zero dead air**, restarts gone, ~1.05x speed, and a few
+[TW Lightwork](https://www.instagram.com/tw.lightwork/) (@tw.lightwork) cuts them: **zero dead air**, restarts gone, pacing tweaked to my editing, and a few
 pop-up graphics that are confirmed before anything renders. Runs fully local and free (ffmpeg, Whisper,
 Pillow, OpenCV). No editor, no paid APIs.
 
