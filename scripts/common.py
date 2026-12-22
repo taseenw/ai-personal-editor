@@ -156,8 +156,14 @@ def find_restarts(words, max_back=8, min_len=2):
             same = 0
             while j + same < n and k + same < j and norm(words[k + same]['text']) == norm(words[j + same]['text']):
                 same += 1
-            stutter = words[j - 1]['text'].endswith('-') or words[j]['start'] - words[j - 1]['end'] > 0.2
-            if same >= need and (same == back or stutter) and norm(words[k]['text']):
+            # a restart breaks off mid-phrase ("it was a Python-", "the tiny bit of"). A finished phrase followed by
+            # the same words is deliberate repetition ("there's gonna be gaps. Gaps where you...", "on top of
+            # that, that adds"): never cut it (2026-12-22, it ate "Gaps where you can doom scroll").
+            prev = words[j - 1]['text']
+            stutter = prev.endswith('-') or (words[j]['start'] - words[j - 1]['end'] > 0.2
+                                              and prev[-1:] not in ',.?!;:')
+            whole = same == back and prev[-1:] not in ',.?!;:'      # exact repeat with no clause break ("the the")
+            if same >= need and (stutter or whole) and norm(words[k]['text']):
                 hit = (k, j)
         if hit:
             out.append(hit)
@@ -196,7 +202,9 @@ class Voice:
         # or 28 dB under this speaker's speech level
         self.thr = max(noise + 0.45 * (speech - noise), speech - 28)
         # word endings fade (t, k, s, breathy vowels): follow them further down before calling it silence
-        self.thr_off = max(noise + 0.28 * (speech - noise), speech - 42)
+        # ...but never more than 30 dB under his speech: in a very quiet room (noise -87 dB) a looser floor lets
+        # breaths (-56..-62 dB) count as the word's fade and leaves ~0.3 s of air at joins (2026-12-22)
+        self.thr_off = max(noise + 0.28 * (speech - noise), speech - 30)
 
     def onset(self, t, back=0.35, fwd=0.45, floor=0.0):
         """Where the voice really starts around word start t (never before `floor`, the previous word's end)."""

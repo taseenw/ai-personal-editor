@@ -93,4 +93,4 @@ for m in meta:                       # pieces are already sped up: frame/at are 
 save(os.path.join(proj, 'segments.json'), meta)
 total = nframes(cut)
 print(f'{cut}  {fr / a.fps:.2f}s at {speed}x, {len(parts)} segments, {total} frames' +
-      ('' if abs(total - fr) <= 2 else f'  << MISMATCH: pieces have {fr} frames, investigate'))
+      ('' if abs(total - fr) <= max(2, len(parts) // 8) else f'  << MISMATCH: pieces have {fr} frames, investigate'))

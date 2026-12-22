@@ -29,7 +29,8 @@ def strip(frames_or_times, name, by_frame):
     for k, v in enumerate(frames_or_times):
         p = os.path.join(work, f'{name}_{k:03d}.png')
         if by_frame:
-            run([FF, '-loglevel', 'error', '-y', '-i', video, '-vf', f'select=eq(n\\,{v}),scale=180:-2', '-frames:v', '1', p])
+            # seek straight to the frame (decoding the whole video per frame took ~10 min on a 60 s cut with 28 joins)
+            run([FF, '-loglevel', 'error', '-y', '-ss', f'{v / 30:.3f}', '-i', video, '-vf', 'scale=180:-2', '-frames:v', '1', p])
         else:
             run([FF, '-loglevel', 'error', '-y', '-ss', f'{v:.3f}', '-i', video, '-vf', 'scale=270:-2', '-frames:v', '1', p])
         pngs.append(p)

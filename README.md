@@ -21,16 +21,20 @@ Raw clips in → `<name>-edited.mp4` out, next to your originals.
   speech level, not a fixed gap. When a kept word runs straight into a dropped restart or an "uh", it cuts at the
   latest quiet point so soft endings survive.
 - Corrects for phone clips whose audio track starts ~0.25 s after the video (otherwise every cut lands early).
+- A final pass (`tighten.py`) re-checks every piece against the actual audio, so silence Whisper hid inside a
+  word is still cut, and deliberate repetition ("gaps. Gaps where you...") is kept, never treated as a restart.
 - Checks itself: frame counts after assembling, a pause report (`pace.py`) against a benchmark taken from a
   hand-edited cut, and a re-transcription diff to catch clipped words.
 
 **Graphics (when the video calls for it)**
 - Pop-ups drawn with Pillow and timed to the words: profile cards (real avatar, name, @handle, "what they are"
   tag), screenshots and homepages, clips cut from a creator's own video, real article headlines, lists that
-  swap one point at a time, TL;DR cards, light pills.
+  swap one point at a time, step timelines that light up, iOS-style notification stacks, a growing
+  "N agents · N repos" card, Claude Code-style "✻ Thinking… (5s)" lines, swapping result bubbles, TL;DR cards.
 - Face-aware: cards sit above the eyebrows (OpenCV YuNet face detection), never over the face, never in the
   bottom subtitle zone, with side margins for phone UI.
-- Preview stills first (`popups.py --preview`), render only after the creator approves.
+- Preview before rendering (`popups.py --preview-motion`): a sheet with every step of each animation plus a
+  short clip of just the graphic moments; render only after the creator approves.
 
 **Learning a style**
 - `analyze_ref.py` downloads reference reels and measures cuts/min, words/s, pauses and dead air, plus frame
@@ -51,7 +55,7 @@ Then in Claude Code: "edit the clips in ~/Downloads/my-video". `SKILL.md` is the
 SKILL.md          the workflow (Mode A: raw clips -> cut + graphics, Mode B: graphics on a finished cut)
 PREFERENCES.md    the creator's rules, read first every run (replace with your own)
 config.json       speed, caption + title style
-scripts/          ingest, autocut, assemble, pace, popups, captions, check, analyze_ref, face, common
+scripts/          ingest, autocut, tighten, assemble, pace, popups, captions, check, analyze_ref, face, common
 styles/           notes on a creator's looks (tech, gym) and studied references
 setup.sh          one-time install
 ```
