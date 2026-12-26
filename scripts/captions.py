@@ -7,7 +7,10 @@
       Spelling fixes and highlights come from <project>/captions.json, applied on every transcribe:
         {"fix": {"MacCandle": "MacCready", "in the time": "in a time"}, "highlight": ["R.J. MacCready", "Rust"]}
       Fix anything else in out/captions.srt by hand (keep the timing lines) before burning.
-  PY captions.py burn <project> [--video out/cut.mp4] [--out out/final.mp4]
+  PY captions.py burn <project> [--video out/cut.mp4] [--out out/final.mp4] [--style oneword]
+      --style picks a named look from config.json "captionStyles" (use the same --style on transcribe: it sets words
+      per caption). "oneword" = his talking-video captions (one word at a time, Arial Black caps, hard shadow).
+      notes.json entries can carry "style": "header" (his lowercase top header, Avenir Next Medium) from "noteStyles".
       Draws every caption in out/captions.srt onto the video -> out/final.mp4. Style comes from config.json "captions".
       Also draws <project>/notes.json (title over the head, asides on the chest) in the "notes" style.
 Homebrew's ffmpeg has no subtitles filter, so captions are drawn with Pillow and overlaid.
@@ -244,7 +247,9 @@ def render(text, st, fw, fh, png):
         from PIL import ImageFilter
         sh = Image.new('RGBA', img.size, (0, 0, 0, 0))
         draw(ImageDraw.Draw(sh), (*st.get('shadowColor', (0, 0, 0)), round(255 * st['shadow'])))
-        sh = sh.filter(ImageFilter.GaussianBlur(blur)).transform(img.size, Image.AFFINE, (1, 0, 0, 0, 1, -round(2 * scale)))
+        ox, oy = st.get('shadowOffset', (0, 2))       # hard drop shadow (his one-word captions): offset ~(3, 4), blur ~1
+        sh = sh.filter(ImageFilter.GaussianBlur(blur)).transform(img.size, Image.AFFINE,
+                                                                 (1, 0, -round(ox * scale), 0, 1, -round(oy * scale)))
         img = Image.alpha_composite(img, sh)
     draw(ImageDraw.Draw(img))
     img.save(png)
@@ -314,10 +319,13 @@ def main():
     ap.add_argument('--words', type=int)
     ap.add_argument('--video')
     ap.add_argument('--out')
+    ap.add_argument('--style', help='named caption style from config.json "captionStyles" (e.g. oneword)')
     ap.add_argument('--retranscribe', action='store_true', help='transcribe the cut again instead of mapping source words')
     a = ap.parse_args()
     proj = os.path.abspath(os.path.expanduser(a.project))
     st = {**STYLE, **config().get('captions', {})}
+    if a.style:
+        st.update(config().get('captionStyles', {})[a.style])
     work, outdir = os.path.join(proj, 'work'), os.path.join(proj, 'out')
     os.makedirs(work, exist_ok=True)
     srt = os.path.join(outdir, 'captions.srt')
@@ -359,11 +367,12 @@ def main():
     nst = {**NOTE_STYLE, **config().get('notes', {})}
     for k, n in enumerate(load(os.path.join(proj, 'notes.json'), []), 1):
         png = os.path.join(pngdir, f'note_{k:03d}.png')
-        w, h = render(n['text'], nst, fw, fh, png)
-        at = n.get('at', 'top')
+        nst_k = {**nst, **config().get('noteStyles', {}).get(n.get('style', ''), {})}   # e.g. "style": "header"
+        w, h = render(n['text'], nst_k, fw, fh, png)
+        at = n.get('at', nst_k.get('at', 'top'))
         y = (NOTE_Y.get(at, 0.17) if isinstance(at, str) else float(at)) * fh
         x0, y0 = round((fw - w) / 2), round(y - h / 2)
-        ost = readable(nst, video, x0, y0, w, h, n['start'], n['end'])
+        ost = readable(nst_k, video, x0, y0, w, h, n['start'], n['end'])
         if ost['color'] != '#FFFFFF':
             w, h = render(n['text'], ost, fw, fh, png)
             print(f"note {k}: bright background -> dark text")

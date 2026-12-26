@@ -6,7 +6,8 @@ description: "Edit Taseen's short-form videos (TW Lightwork / CS Lightwork: Reel
 # /edit-video
 
 **Read first, every run:** `SK/PREFERENCES.md` (his rules, override everything here), then `SK/styles/taseen.md`
-(tech/CS look) or `SK/styles/gym.md` (gym videos) for the kind of video it is.
+(tech/CS look), `SK/styles/gym.md` (gym videos) or `SK/styles/food.md` (food reviews: own cut rules, see Mode C)
+for the kind of video it is.
 
 `SK` = `~/.claude/skills/edit-video` · `PY` = `SK/.venv/bin/python` (3.12: faster-whisper, WhisperX, Pillow,
 OpenCV, yt-dlp). Never the system python3. Settings: `SK/config.json`. Projects: `~/Movies/edits/<date>-<slug>/`.
@@ -62,9 +63,17 @@ Copy `out/final.mp4` to `~/Documents/TWLCLAUDE/<slug>/<slug>-edited.mp4` (one HQ
 our own earlier `-edited` file). Keep old renders in the project as `final-vN.mp4`. Report length, what was cut, what
 needs his call. `open` the file/folder when he asks.
 
+## Mode C: food reviews (styles/food.md)
+Silence is not dead air here (eating, showing food). Hand cut list `work/food_edit.py` (SAY word pieces snapped to
+his voice + SHOW pieces for food shots/bites; copy ~/Movies/edits/2026-12-25-sugar-and-slice/work/food_edit.py),
+no autocut/tighten. Hook = food shot + ~0.45 s bite montage with gunshots; punch-ins often; ratings drawn.
+`assemble.py`, then `food.py <project> --preview` (ratings.json placement), then `food.py <project>` -> final.mp4.
+
 ## Captions / title (only when he asks: he usually adds his own)
 `captions.py transcribe` writes `out/captions.srt` (fixes/highlights from `<project>/captions.json`);
 `captions.py burn <project> [--video out/final.mp4]` draws them (his style in config.json) plus `notes.json` titles.
+His two looks (styles/captions.md): talking videos `--style oneword` on BOTH transcribe and burn (one word at a time)
++ a lowercase header `{"start":0,"end":5.5,"text":"boundaries, ego aside.","style":"header"}` in notes.json.
 
 ## Style references
 `PY SK/scripts/analyze_ref.py <name> <reel links or files>` -> `SK/styles/<name>/report.txt` (cuts/min, words/s,

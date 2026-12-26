@@ -30,5 +30,45 @@
   "color": "auto",
   "shadow": 0.4,
   "shadowBlur": 4
+ },
+ "captionStyles": {
+  "oneword": {
+   "font": "/System/Library/Fonts/Supplemental/Arial Black.ttf",
+   "face": "Regular",
+   "size": 60,
+   "color": "#FFFFFF",
+   "stroke": "#000000",
+   "strokeWidth": 0,
+   "shadow": 0.85,
+   "shadowBlur": 1.5,
+   "shadowOffset": [
+    3,
+    4
+   ],
+   "box": 0.0,
+   "uppercase": true,
+   "words": 1,
+   "maxChars": 40,
+   "maxWidth": 0.86,
+   "shrink": 0.7,
+   "y": 0.81,
+   "bottomLimit": 0.86,
+   "topLimit": 0.09,
+   "avoidFace": false
+  }
+ },
+ "noteStyles": {
+  "header": {
+   "font": "Inter.ttf",
+   "face": "SemiBold",
+   "size": 66,
+   "color": "#FFFFFF",
+   "strokeWidth": 0,
+   "shadow": 0.35,
+   "shadowBlur": 4,
+   "uppercase": false,
+   "maxWidth": 0.84,
+   "at": 0.22
+  }
  }
 }

@@ -72,6 +72,14 @@ for k, s in enumerate(edl):
          '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p',
          '-c:a', 'pcm_s16le', '-ar', '48000', p])
     n = nframes(p)
+    # make the piece's audio exactly as long as its video (n frames). Without this the audio ran a few ms long and
+    # the concat filter started each next piece after the audio, so the picture drifted up to 6 frames late
+    # against segments.json by the end of an 85 s cut (2026-12-26): gunshots/ratings/bites landed off.
+    # (apad + -shortest does NOT work here: the audio was padded forever.)
+    fixed = p[:-4] + '_a.mp4'
+    run([FF, '-loglevel', 'error', '-y', '-i', p, '-map', '0:v', '-map', '0:a', '-c:v', 'copy',
+         '-af', f'apad,atrim=0:{n / a.fps:.6f}', '-c:a', 'pcm_s16le', '-ar', '48000', fixed])
+    os.replace(fixed, p)
     parts.append(p)
     meta.append({**s, 'frame': fr, 'frames': n, 'at': round(fr / a.fps, 3)})
     fr += n

@@ -12,6 +12,11 @@ Pillow, OpenCV). No editor, no paid APIs.
 
 Raw clips in → `<name>-edited.mp4` out, next to your originals.
 
+**Clone it and make it yours.** Everything that makes it edit like *me* lives in plain text files you can rewrite:
+`PREFERENCES.md` (your rules: a template with examples, fill it in or let Claude fill it from your feedback),
+`config.json` (speed, caption looks), and `styles/*.md` (notes on a look: mine are left in as worked examples of
+tech talking-heads, gym clips, food reviews and caption styles). Tweak the scripts too: it's your editor now.
+
 ## What it does
 
 **Cutting (every video)**
@@ -41,6 +46,23 @@ Raw clips in → `<name>-edited.mp4` out, next to your originals.
   sheets, so a creator's own pace can be matched.
 - `PREFERENCES.md` is where every note the creator gives is saved, so the next edit starts from it.
 
+**Food reviews (Mode C)**
+- A different cut: silence while eating or showing the food is content, not dead air. Hand-built cut list of
+  "say" pieces (lines, edges snapped to the voice) and "show" pieces (food shots, bites).
+- Bite montage up top with a gunshot on every cut, a gunshot on every bite through the video (on the frame the
+  food hits the mouth), punch-ins, and ratings drawn as plain white numbers beside whoever gives them (`food.py`).
+
+**Captions (when asked)**
+- Named looks in `config.json`: e.g. one word at a time (`captions.py ... --style oneword`) and a lowercase header.
+
+## Make it yours
+1. Clone (below), run `setup.sh`.
+2. Open `PREFERENCES.md`: replace the example bullets with your own rules, or leave it and give Claude notes as you
+   go: every note gets saved there, dated, and is read before the next edit.
+3. Teach it your look: `scripts/analyze_ref.py mystyle <links to your reels>` measures your pacing and makes frame
+   sheets; ask Claude to write `styles/mystyle.md` from them.
+4. Sound effects: put your own in `assets/sfx/` (e.g. `gunshot.wav`); without one, `sfx.py` synthesizes a stand-in.
+
 ## Setup (macOS)
 
 ```sh
@@ -52,11 +74,12 @@ Then in Claude Code: "edit the clips in ~/Downloads/my-video". `SKILL.md` is the
 
 ## Layout
 ```
-SKILL.md          the workflow (Mode A: raw clips -> cut + graphics, Mode B: graphics on a finished cut)
-PREFERENCES.md    the creator's rules, read first every run (replace with your own)
+SKILL.md          the workflow (Mode A: raw clips -> cut + graphics, Mode B: graphics on a finished cut, Mode C: food)
+PREFERENCES.md    your rules, read first every run (template with examples: replace with your own)
 config.json       speed, caption + title style
-scripts/          ingest, autocut, tighten, assemble, pace, popups, captions, check, analyze_ref, face, common
-styles/           notes on a creator's looks (tech, gym) and studied references
+scripts/          ingest, autocut, tighten, assemble, pace, popups, captions, food, sfx, check, analyze_ref, face, common
+styles/           notes on a creator's looks (tech, gym, food, captions): examples, write your own
+assets/sfx/       your sound effects (not included: bring your own)
 setup.sh          one-time install
 ```
 
