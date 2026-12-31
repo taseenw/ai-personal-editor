@@ -12,6 +12,10 @@ for the kind of video it is.
 `SK` = `~/.claude/skills/edit-video` · `PY` = `SK/.venv/bin/python` (3.12: faster-whisper, WhisperX, Pillow,
 OpenCV, yt-dlp). Never the system python3. Settings: `SK/config.json`. Projects: `~/Movies/edits/<date>-<slug>/`.
 
+## Batches (several videos at once)
+The main chat is the ORCHESTRATOR: one worker per video in herdr panes, notes relayed both ways, option sheets
+shown one picture each. Follow `SK/ORCHESTRATE.md`; brief workers from `SK/templates/TASK.md`.
+
 ## Hard rules
 1. Never modify, move or delete his originals. Deliver to `~/Documents/TWLCLAUDE/<slug>/<slug>-edited.mp4` (`cp -n`),
    even when the clips came from Downloads; if his clips already sit in a TWLCLAUDE folder, deliver there.
